@@ -1,0 +1,52 @@
+{
+  "name": "taro-react-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Taro template for Alipay",
+  "scripts": {
+    "dev:alipay": "taro build --type alipay --watch",
+    "build:alipay": "taro build --type alipay",
+    "dev:h5": "taro build --type h5 --watch",
+    "preview:h5": "serve dist -l 10086 -s",
+    "build:h5": "taro build --type h5",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@tarojs/components": "4.2.0",
+    "@tarojs/shared": "4.2.0",
+    "@tarojs/taro": "4.2.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@babel/preset-react": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.7",
+    "@eslint/js": "^9.39.4",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.17",
+    "@tarojs/cli": "4.2.0",
+    "@tarojs/plugin-framework-react": "4.2.0",
+    "@tarojs/plugin-platform-alipay": "4.2.0",
+    "@tarojs/plugin-platform-h5": "^4.2.0",
+    "@tarojs/react": "^4.2.0",
+    "@tarojs/runtime": "^4.2.0",
+    "@tarojs/webpack5-runner": "4.2.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "babel-preset-taro": "^4.2.0",
+    "concurrently": "^9.2.3",
+    "eslint": "^9.39.4",
+    "eslint-plugin-perfectionist": "^4.15.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^15.15.0",
+    "patch-package": "^8.0.1",
+    "prettier": "^3.9.4",
+    "react-refresh": "^0.14.2",
+    "serve": "^14.2.6",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.62.1"
+  }
+}

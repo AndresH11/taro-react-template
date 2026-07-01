@@ -1,0 +1,78 @@
+diff --git a/node_modules/@tarojs/runtime/dist/dom/event-source.js b/node_modules/@tarojs/runtime/dist/dom/event-source.js
+index 3e5484d..118386a 100644
+--- a/node_modules/@tarojs/runtime/dist/dom/event-source.js
++++ b/node_modules/@tarojs/runtime/dist/dom/event-source.js
+@@ -1,17 +1,63 @@
+-class EventSource extends Map {
++// Patched for Taro v4.2.0 + Alipay appx compatibility.
++// See: https://github.com/NervJS/taro/issues/12005
++//
++// Original (buggy in Alipay appx worker minifier):
++//   class EventSource extends Map { ... }
++//   const eventSource = new EventSource();
++//
++// The Alipay appx worker breaks `class EventSource extends Map` during its
++// internal babel pass, producing `Constructor Map requires 'new'`. We
++// reimplement EventSource via composition (delegating to a private Map)
++// to keep the same public API (get/set/has/delete/clear/size/keys/...)
++// without using `extends Map`.
++class EventSource {
++    constructor() {
++        this._map = new Map()
++    }
++    get size() {
++        return this._map.size
++    }
++    get(key) {
++        return this._map.get(key)
++    }
++    set(key, value) {
++        this._map.set(key, value)
++        return this
++    }
++    has(key) {
++        return this._map.has(key)
++    }
++    delete(key) {
++        return this._map.delete(key)
++    }
++    clear() {
++        this._map.clear()
++    }
++    keys() {
++        return this._map.keys()
++    }
++    values() {
++        return this._map.values()
++    }
++    entries() {
++        return this._map.entries()
++    }
++    forEach(cb, thisArg) {
++        this._map.forEach(cb, thisArg)
++    }
+     removeNode(child) {
+-        const { sid, uid } = child;
+-        this.delete(sid);
+-        if (uid !== sid && uid)
+-            this.delete(uid);
++        const { sid, uid } = child
++        this._map.delete(sid)
++        if (uid !== sid && uid) this._map.delete(uid)
+     }
+     removeNodeTree(child) {
+-        this.removeNode(child);
+-        const { childNodes } = child;
+-        childNodes.forEach(node => this.removeNodeTree(node));
++        this.removeNode(child)
++        const { childNodes } = child
++        childNodes.forEach(node => this.removeNodeTree(node))
+     }
+ }
+-const eventSource = new EventSource();
+ 
+-export { eventSource };
++const eventSource = new EventSource()
++
++export { eventSource }
+ //# sourceMappingURL=event-source.js.map

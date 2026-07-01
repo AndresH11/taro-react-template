@@ -1,0 +1,6 @@
+# Targets para @babel/preset-env en builds H5.
+# Lo mantenemos conservador para que coincida con los targets del preset de
+# Taro en babel.config.js (ios 10, android 5). Esto evita que babel transforme
+# distinto el H5 vs el mini-programa.
+ios >= 10
+android >= 5

@@ -1,0 +1,41 @@
+.container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	padding: 0 32rpx;
+	background: linear-gradient(135deg, #1677ff 0%, #69b1ff 100%);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24rpx;
+	padding: 64rpx 48rpx;
+	width: 100%;
+	max-width: 560rpx;
+	background: #fff;
+	border-radius: 24rpx;
+	box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+}
+
+.title {
+	font-size: 48rpx;
+	font-weight: 600;
+	color: #1677ff;
+}
+
+.subtitle {
+	font-size: 28rpx;
+	color: #666;
+	margin-bottom: 16rpx;
+}
+
+.btn {
+	width: 100%;
+	background: #1677ff;
+	color: #fff;
+	border-radius: 12rpx;
+	font-size: 32rpx;
+}
